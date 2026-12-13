@@ -26,7 +26,7 @@ export default function Footer() {
               <em>EXPERTS</em>
             </span>
           </Link>
-          <p>{site.tagline}. Leopard, tiger and elephant experiences across Rajasthan, planned end to end by locals who live and breathe the wild.</p>
+          <p>{site.tagline}. Leopard, tiger, elephant and animals experiences across Rajasthan, planned end to end by locals who live and breathe the wild.</p>
         </div>
 
         <div>
