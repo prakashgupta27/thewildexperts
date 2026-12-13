@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CompassIcon } from "./Icons";
 
 type Props = { options: { slug: string; name: string }[] };
@@ -10,6 +10,10 @@ type Props = { options: { slug: string; name: string }[] };
 export default function SafariFinder({ options }: Props) {
   const router = useRouter();
   const [slug, setSlug] = useState("");
+
+  useEffect(() => {
+    router.prefetch("/safaris");
+  }, [router]);
 
   return (
     <form
@@ -21,7 +25,12 @@ export default function SafariFinder({ options }: Props) {
     >
       <CompassIcon className="finder__icon" />
       <label htmlFor="finder-select" className="sr-only">Choose a safari</label>
-      <select id="finder-select" value={slug} onChange={(e) => setSlug(e.target.value)}>
+      <select id="finder-select" value={slug} onChange={(e) => {
+        const next = e.target.value;
+        setSlug(next);
+        // Start loading the page as soon as a safari is picked.
+        router.prefetch(next ? `/safaris/${next}` : "/safaris");
+      }}>
         <option value="">Let&apos;s go! Choose your safari…</option>
         {options.map((o) => (
           <option key={o.slug} value={o.slug}>{o.name}</option>
