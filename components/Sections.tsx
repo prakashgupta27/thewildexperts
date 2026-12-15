@@ -4,7 +4,6 @@ import { safaris, type Safari } from "@/lib/safaris";
 import { site, whatsappLink } from "@/lib/site";
 import ContactForm from "./ContactForm";
 import MapExplorer from "./MapExplorer";
-import Slider from "./Slider";
 import {
   ArrowIcon, AwardIcon, CalendarIcon, CarIcon, ClockIcon, DriverIcon, HotelIcon,
   JeepIcon, PinIcon, QuoteIcon, SmileIcon, StarIcon, SupportIcon,
@@ -39,10 +38,10 @@ export function Stars({ value }: { value: number }) {
 /* ---------- Stats ---------- */
 
 const stats = [
-  { icon: "quality", num: "20", unit: "+", label: "Years on the trails", note: "Two decades of dawn drives through the Aravallis." },
-  { icon: "rating", num: "500", unit: "+", label: "Happy guests", note: "Families, photographers and first-timers from all over." },
-  { icon: "destination", num: "05", unit: "", label: "Wild destinations", note: "Leopards, tigers and elephants, a short drive from Jaipur." },
-  { icon: "rate", num: "4.9", unit: "/5", label: "Guest rating", note: "What our travellers say after the jeep stops." },
+  { num: "20", unit: "+", label: "Years on the trails" },
+  { num: "500", unit: "+", label: "Happy guests" },
+  { num: "05", unit: "", label: "Wild destinations" },
+  { num: "4.9", unit: "/5", label: "Guest rating" },
 ];
 
 export function Stats() {
@@ -56,17 +55,11 @@ export function Stats() {
         <div className="stats__grid">
           {stats.map((s, i) => (
             <div key={s.label} className="stat" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-              <span
-                className="stat__icon"
-                aria-hidden
-                style={{ "--icon": `url(/images/icons/sm/${s.icon}.png)` } as React.CSSProperties}
-              />
               <p className="stat__num">
                 {s.num}
                 {s.unit && <span>{s.unit}</span>}
               </p>
               <p className="stat__label">{s.label}</p>
-              <p className="stat__note">{s.note}</p>
             </div>
           ))}
         </div>
@@ -77,27 +70,36 @@ export function Stats() {
 
 /* ---------- Safari cards ---------- */
 
-export function SafariCard({ s, i = 0 }: { s: Safari; i?: number }) {
+// `linked` = false shows the card without the Details button or any link to
+// the safari's page (used on the home page).
+export function SafariCard({ s, i = 0, linked = true }: { s: Safari; i?: number; linked?: boolean }) {
+  const body = (
+    <>
+      <div className="safari-card__media">
+        <Image src={s.gallery[0].src} alt={s.gallery[0].alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" />
+        <span className="safari-card__tag">{s.tag}</span>
+        <span className="safari-card__animal">{s.animal}</span>
+      </div>
+      <div className="safari-card__body">
+        <div className="safari-card__meta">
+          <Stars value={s.rating} /> <b>{s.rating}</b>
+        </div>
+        <h3>{s.name}</h3>
+        <p className="safari-card__loc"><PinIcon /> {s.location}</p>
+        <div className="safari-card__foot">
+          <span><ClockIcon /> {s.duration}</span>
+          {linked && <span className="safari-card__cta">Details <ArrowIcon /></span>}
+        </div>
+      </div>
+    </>
+  );
   return (
-    <article className="safari-card" data-reveal style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
-      <Link href={`/safaris/${s.slug}`} className="safari-card__link" aria-label={`${s.name} – view details`}>
-        <div className="safari-card__media">
-          <Image src={s.gallery[0].src} alt={s.gallery[0].alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" />
-          <span className="safari-card__tag">{s.tag}</span>
-          <span className="safari-card__animal">{s.animal}</span>
-        </div>
-        <div className="safari-card__body">
-          <div className="safari-card__meta">
-            <Stars value={s.rating} /> <b>{s.rating}</b>
-          </div>
-          <h3>{s.name}</h3>
-          <p className="safari-card__loc"><PinIcon /> {s.location}</p>
-          <div className="safari-card__foot">
-            <span><ClockIcon /> {s.duration}</span>
-            <span className="safari-card__cta">Details <ArrowIcon /></span>
-          </div>
-        </div>
-      </Link>
+    <article className={`safari-card ${linked ? "" : "safari-card--static"}`} data-reveal style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
+      {linked ? (
+        <Link href={`/safaris/${s.slug}`} className="safari-card__link" aria-label={`${s.name} – view details`}>{body}</Link>
+      ) : (
+        <div className="safari-card__link">{body}</div>
+      )}
     </article>
   );
 }
@@ -114,7 +116,7 @@ export function SafariGrid() {
         />
         <div className="safari-grid safari-grid--five">
           {safaris.map((s, i) => (
-            <SafariCard key={s.slug} s={s} i={i} />
+            <SafariCard key={s.slug} s={s} i={i} linked={false} />
           ))}
         </div>
       </div>
@@ -183,7 +185,7 @@ const facilities = [
 
 export function Facilities() {
   return (
-    <section className="section facilities topo-bg topo-bg--dark" id="facilities">
+    <section className="section facilities" id="facilities">
       <div className="geo-shapes" aria-hidden>
         <span className="geo-shape geo-shape--tri" />
         <span className="geo-shape geo-shape--ring" />
@@ -235,10 +237,9 @@ export function Reviews() {
             <span>Based on 500+ happy guests</span>
           </div>
         </div>
-        <div data-reveal>
-        <Slider label="Guest reviews">
-          {reviews.map((r) => (
-            <figure key={r.name} className="review">
+        <div className="reviews__grid">
+          {reviews.map((r, i) => (
+            <figure key={r.name} className="review" data-reveal style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
               <QuoteIcon className="review__quote" />
               <Stars value={r.rating} />
               <blockquote>{r.text}</blockquote>
@@ -251,7 +252,6 @@ export function Reviews() {
               </figcaption>
             </figure>
           ))}
-        </Slider>
         </div>
       </div>
     </section>
@@ -261,14 +261,13 @@ export function Reviews() {
 /* ---------- Locations map ---------- */
 
 export function Locations() {
-  // Scroll-pinned: the outer <section> is tall, the inner panel sticks to the
-  // screen and MapExplorer steps through one location per scroll step.
+  // Click a location in the list to switch the background photo.
   return (
-    <section className="locations-scroll" id="locations" style={{ "--steps": safaris.length } as React.CSSProperties}>
+    <section id="locations">
       <div className="locations">
         <div className="container locations__inner">
           <SectionHead eyebrow="Find us in the wild" title="Our safari" accent="locations"
-            text="Scroll to explore each one. Three experiences are right in Jaipur; Ranthambore and Sariska are easy drives away." />
+            text="Click a location to explore it. Three experiences are right in Jaipur; Ranthambore and Sariska are easy drives away." />
           <MapExplorer
             safaris={safaris.map(({ slug, name, short, animal, location, image, imageWide }) => ({ slug, name, short, animal, location, image, imageWide }))}
           />
