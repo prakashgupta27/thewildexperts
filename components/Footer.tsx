@@ -12,11 +12,6 @@ async function Year() {
 export default function Footer() {
   return (
     <footer className="footer">
-      {/* Decorative background photo, served by next/image as WebP/AVIF and
-          lazy-loaded (the footer is never in the first screen). */}
-      <div className="footer__bg" aria-hidden>
-        <Image src="/images/footer-bg-image.jpeg" alt="" fill sizes="100vw" />
-      </div>
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link href="/" className="nav__brand nav__brand--light">

@@ -1,9 +1,7 @@
-import Link from "next/link";
-import { MAP_H, MAP_W, cities, optimized, pinPos, project, rajasthanPath } from "@/lib/rajasthan";
-import { safaris } from "@/lib/safaris";
+import { MAP_H, MAP_W, cities, optimized, project, rajasthanPath } from "@/lib/rajasthan";
 
 // Rajasthan-shaped photo collage for the hero, split into tiles like a
-// mosaic, with pulsing pins for each safari. Pure SVG + CSS: no JS needed.
+// mosaic. Pure SVG + CSS: no JS needed.
 const tiles = [
   { id: "t1", x: 0, y: 0, w: 262, h: MAP_H, tone: "tone-desert", img: optimized("/images/our-safari-location/jhalana-animal-landscape.jpg", 1080) },
   { id: "t2", x: 262, y: 0, w: MAP_W - 262, h: 228, tone: "tone-natural", img: optimized("/images/our-safari-location/ranthambore-animal-landscape.jpg", 828) },
@@ -54,20 +52,6 @@ export default function HeroMap() {
           const p = project(c.lon, c.lat);
           return c.name === "Jaipur" ? null : (
             <text key={c.name} x={p.x} y={p.y} className="hero-map__city">{c.name}</text>
-          );
-        })}
-
-        {safaris.map((s, i) => {
-          const p = pinPos(s.slug, s.lon, s.lat);
-          return (
-            <Link key={s.slug} href={`/safaris/${s.slug}`} className="hero-pin" style={{ animationDelay: `${0.6 + i * 0.15}s` }}>
-              <circle cx={p.x} cy={p.y} r="16" className="hero-pin__pulse" style={{ animationDelay: `${i * 0.4}s` }} />
-              <circle cx={p.x} cy={p.y} r="7" className="hero-pin__dot" />
-              <g className="hero-pin__label">
-                <rect x={p.x + 12} y={p.y - 15} rx="8" width={s.short.length * 8 + 26} height="30" />
-                <text x={p.x + 24} y={p.y + 5}>{s.short}</text>
-              </g>
-            </Link>
           );
         })}
       </svg>

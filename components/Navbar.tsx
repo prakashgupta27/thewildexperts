@@ -36,7 +36,8 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="Main" className="nav__links">
-          {navLinks.map((l) => (
+          {/* Stays is hidden from the top menu (still linked in the footer) */}
+          {navLinks.filter((l) => l.href !== "/stays").map((l) => (
             <Link key={l.href} href={l.href} className={isActive(l.href) ? "is-active" : ""}>
               {l.label}
             </Link>
