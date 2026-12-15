@@ -147,7 +147,7 @@ async function SafariDetail({ params }: { params: Promise<{ slug: string }> }) {
               <p className="detail__note">Timings follow the Rajasthan Forest Department schedule and may change. We confirm them when you book.</p>
             </div>
 
-            <div className="detail__block" data-reveal>
+            {/* <div className="detail__block" data-reveal>
               <h2>Location</h2>
               <div className="detail__map">
                 <iframe
@@ -158,7 +158,7 @@ async function SafariDetail({ params }: { params: Promise<{ slug: string }> }) {
                   allowFullScreen
                 />
               </div>
-            </div>
+            </div> */}
 
             <div className="detail__block" data-reveal>
               <h2>Frequently asked questions</h2>
