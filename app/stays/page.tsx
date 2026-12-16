@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description:
     "Stay in private villas with pools, lawns and hill views, close to Jhalana, Amagarh, Ranthambore and Sariska. The Wild Experts plans your stay, meals and transfers with your safari.",
   alternates: { canonical: "/stays" },
-  openGraph: { images: [{ url: "/images/stays.png", alt: "Private hillside villa with a pool and lawn" }] },
+  openGraph: { images: [{ url: "/images/stays.webp", alt: "Private hillside villa with a pool and lawn" }] },
 };
 
 // TODO: swap in a real photo per card (put them in /public/images/stays/...).
 // Every card uses the same photo for now, cropped differently via `focus`.
-const img = "/images/stays.png";
+const img = "/images/stays.webp";
 
 const cards = [
   { key: "villa", title: "Private villas", focus: "45% 40%", text: "Whole villas just for your group, with spacious rooms, open terraces and complete privacy after a day in the wild." },

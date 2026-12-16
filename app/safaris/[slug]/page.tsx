@@ -147,6 +147,43 @@ async function SafariDetail({ params }: { params: Promise<{ slug: string }> }) {
               <p className="detail__note">Timings follow the Rajasthan Forest Department schedule and may change. We confirm them when you book.</p>
             </div>
 
+            {s.pricing && (
+              <div className="detail__block" data-reveal>
+                <h2>Safari price list</h2>
+                <div className="price-card">
+                  <table className="price-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Safari Type</th>
+                        <th scope="col">Indian Guests</th>
+                        <th scope="col">Non-Indian Guests</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.pricing.rows.map((row) => (
+                        <tr key={row.type}>
+                          <td>
+                            <strong>{row.type}</strong>
+                            <span>{row.subtitle}</span>
+                          </td>
+                          <td><b>{row.indian}</b></td>
+                          <td><b>{row.nonIndian}</b></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="price-notes">
+                    <h3>Important Details</h3>
+                    <ul>
+                      {s.pricing.notes.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* <div className="detail__block" data-reveal>
               <h2>Location</h2>
               <div className="detail__map">
