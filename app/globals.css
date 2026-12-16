@@ -65,7 +65,7 @@
   --radius-md: 18px;
   --radius-lg: 28px;
   --container: 1240px;
-  --nav-h: 80px;
+  --nav-h: 96px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
 }
@@ -221,7 +221,9 @@ button { font: inherit; cursor: pointer; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 40px rgba(94, 56, 21, 0.14);
 }
 .nav__brand { display: flex; align-items: center; gap: 0.7rem; flex-shrink: 0; }
-.nav__brand img { border-radius: 50%; }
+/* logo.png is a wide (16:9) logo: keep its shape, size it by height */
+.nav__brand img { height: 76px; width: auto; object-fit: contain; border-radius: 10px; }
+.footer .nav__brand img { height: 90px; background: #fff; padding: 4px; border-radius: 12px; }
 .nav__brand span { display: flex; flex-direction: column; line-height: 1; }
 .nav__brand strong { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; color: var(--cactus-900); }
 .nav__brand em { font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.42em; color: var(--sand-700); margin-top: 4px; }
@@ -813,7 +815,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 @media (max-width: 900px) {
-  :root { --nav-h: 70px; }
+  :root { --nav-h: 82px; }
   .nav { padding-top: 10px; }
   .nav__inner::before { border-radius: 18px; }
   .nav__links {
@@ -846,7 +848,7 @@ button { font: inherit; cursor: pointer; }
   .safari-grid, .safari-grid--five, .facility-grid, .footer__grid, .contact-form__grid, .check-list--grid { grid-template-columns: 1fr; }
   .safari-grid--five > :nth-child(5):last-child .safari-card__link { flex-direction: column; }
   .safari-grid--five > :nth-child(5):last-child .safari-card__media { aspect-ratio: 16 / 11; min-height: 0; }
-  .nav__brand img { width: 44px; height: 44px; }
+  .nav__brand img { height: 60px; width: auto; }
   .nav__brand strong { font-size: 1rem; }
   .nav__actions .btn--primary { padding: 0.65rem 0.9rem; font-size: 0.85rem; }
   .finder { flex-wrap: wrap; padding: 0.5rem; }

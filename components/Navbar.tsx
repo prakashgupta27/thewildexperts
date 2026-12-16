@@ -28,7 +28,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${open ? "nav--open" : ""}`}>
       <div className="container nav__inner">
         <Link href="/" className="nav__brand" aria-label={`${site.name} home`}>
-          <Image src={site.logo} alt={`${site.name} logo`} width={52} height={52} priority />
+          <Image src={site.logo} alt={`${site.name} logo`} width={76} height={76} priority />
           <span>
             <strong>THE WILD</strong>
             <em>EXPERTS</em>

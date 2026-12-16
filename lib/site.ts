@@ -15,7 +15,7 @@ export const site = {
   whatsapp: "9876543213", // country code + number, digits only
   email: "info@thewildexperts.com",
   address: "Jaipur, Rajasthan, India",
-  logo: "/images/logo.webp",
+  logo: "/images/logo.png",
   image: "/images/our-safari-location/jhalana-animal-landscape.jpg",
   hours: "Open 7 days · 5:00 AM – 10:00 PM",
 } as const;

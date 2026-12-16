@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link href="/" className="nav__brand nav__brand--light">
-            <Image src={site.logo} alt={`${site.name} logo`} width={56} height={56} />
+            <Image src={site.logo} alt={`${site.name} logo`} width={160} height={90} />
             <span>
               <strong>THE WILD</strong>
               <em>EXPERTS</em>
