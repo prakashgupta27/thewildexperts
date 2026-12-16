@@ -5,8 +5,7 @@ export const site = {
   name: "The Wild Experts",
   shortName: "Wild Experts",
   tagline: "Rajasthan's trusted wildlife safari experts",
-  // TODO: replace with your real domain before going live (used for SEO, sitemap, OG tags)
-  url: "https://www.thewildexperts.com",
+  url: "https://www.thewildexpert.com",
   description:
     "Book Jhalana & Amagarh leopard safaris, Ranthambore & Sariska tiger safaris and the Elephant Village in Jaipur with The Wild Experts. 20+ years of experience, 500+ happy guests, luxury vehicles, chauffeur service, food & stay.",
   // TODO: replace with your real contact details

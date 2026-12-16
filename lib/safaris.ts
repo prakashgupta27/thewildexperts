@@ -106,6 +106,8 @@ export const safaris: Safari[] = [
     ],
     faq: [
       { q: "What are the chances of seeing a leopard?", a: "Jhalana has one of the highest sighting rates in India. While nature is never guaranteed, most of our guests see a leopard within one or two drives." },
+      { q: "What is the Jhalana Leopard Safari price for Gypsy booking?", a: "Sharing Gypsy is ₹1,500 per person for Indian guests (₹2,500 for Non-Indian guests). A Private Full Gypsy (up to 6 guests) is ₹8,000 for Indian guests and ₹15,000 for Non-Indian guests." },
+      { q: "What ID proof is required for Jhalana safari permits?", a: "Indian guests need a valid government photo ID (Aadhaar, Passport, Voter ID or Driving Licence). Non-Indian guests must carry their original passport details for permit booking." },
       { q: "Is Jhalana safe for children?", a: "Yes. Drives follow forest department rules in sturdy gypsies with trained drivers and guides. Children of all ages are welcome." },
     ],
   },
@@ -154,6 +156,8 @@ export const safaris: Safari[] = [
     ],
     faq: [
       { q: "How is Amagarh different from Jhalana?", a: "Amagarh is hillier and quieter with fewer vehicles. Jhalana has slightly higher sighting rates. Both are excellent." },
+      { q: "What is the Amagarh Leopard Safari ticket price?", a: "Sharing Gypsy is ₹1,500 per person for Indian guests (₹2,500 for Non-Indian guests), and a Private Full Gypsy (up to 6 guests) is ₹8,000 for Indian guests (₹15,000 for Non-Indian guests)." },
+      { q: "How many guests can sit in one Amagarh safari Gypsy?", a: "One open Gypsy accommodates a maximum of 6 guests, available on both sharing and private full-vehicle booking." },
       { q: "Can I visit Galtaji temple too?", a: "Yes. We can add a short temple stop before or after your safari on request." },
     ],
   },
@@ -214,7 +218,9 @@ export const safaris: Safari[] = [
     ],
     faq: [
       { q: "How far is Ranthambore from Jaipur?", a: "About 160 km, roughly 3 hours by road. We provide luxury vehicles with chauffeurs for the transfer." },
+      { q: "What is the Ranthambore Gypsy and Canter safari price?", a: "Sharing Gypsy (6-seater) is ₹3,000 per person for Indian guests (₹6,500 Non-Indian) or ₹18,000 / ₹39,000 for a full private Gypsy. Sharing Canter (20-seater) is ₹1,800 for Indian guests and ₹4,500 for Non-Indian guests." },
       { q: "Which zone is best?", a: "Zones 1–6 are core areas with frequent tiger sightings. We book the best available zone for your dates." },
+      { q: "When is Ranthambore National Park open?", a: "Core zones 1–5 are open from October 1 to June 30 and remain closed during the monsoon (July to September)." },
     ],
   },
   {
@@ -269,7 +275,9 @@ export const safaris: Safari[] = [
     ],
     faq: [
       { q: "Are tiger sightings common in Sariska?", a: "Sightings are less frequent than Ranthambore but the reserve is peaceful and rich in other wildlife. Multiple safaris improve your chances." },
+      { q: "What is the Sariska Tiger Safari price for Gypsy and Canter?", a: "Sharing Gypsy (up to 6 guests) is ₹2,500 per person for Indian guests (₹4,500 Non-Indian), or ₹15,000 / ₹27,000 for a full private Gypsy. Sharing Canter (up to 20 guests) is ₹1,800 for Indian guests and ₹3,500 for Non-Indian guests." },
       { q: "Can I do Sariska as a day trip?", a: "Yes. We offer same-day trips from Jaipur with a morning or evening safari." },
+      { q: "What else can we see in Sariska Tiger Reserve?", a: "Besides Bengal tigers and leopards, guests frequently spot sambar, chital, langurs, peafowl and historic sites like Kankwari Fort." },
     ],
   },
   {
@@ -319,6 +327,7 @@ export const safaris: Safari[] = [
     ],
     faq: [
       { q: "Is it suitable for young children?", a: "Yes. It is one of our most popular family experiences, always supervised by experienced mahouts." },
+      { q: "What are the best timings to visit Hathi Gaon Elephant Village?", a: "Morning sessions (8:00 AM – 11:00 AM) are cooler and great for elephant feeding and bathing, while afternoon sessions run from 2:00 PM – 5:00 PM." },
       { q: "How long should I plan?", a: "Two to three hours is ideal. Add Amer Fort to make it a half-day trip." },
     ],
   },

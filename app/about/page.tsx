@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   description:
     "Meet The Wild Experts: a Jaipur-based team with 20+ years of wildlife safari experience and 500+ happy guests. Local naturalists, luxury vehicles, chauffeurs, food and stay.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About The Wild Experts | Jaipur Wildlife Safari Specialists",
+    description:
+      "20+ years of Rajasthan wildlife safari expertise, 500+ happy guests, local naturalists, luxury vehicles and curated stays.",
+    url: "/about",
+    images: [{ url: site.image, alt: "Leopard on a Rajasthan safari" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About The Wild Experts | Jaipur Wildlife Safari Specialists",
+    description: "20+ years of Rajasthan wildlife safari expertise and 500+ happy guests.",
+    images: [site.image],
+  },
 };
 
 const values = [
