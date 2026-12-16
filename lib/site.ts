@@ -10,9 +10,9 @@ export const site = {
   description:
     "Book Jhalana & Amagarh leopard safaris, Ranthambore & Sariska tiger safaris and the Elephant Village in Jaipur with The Wild Experts. 20+ years of experience, 500+ happy guests, luxury vehicles, chauffeur service, food & stay.",
   // TODO: replace with your real contact details
-  phone: "+91 9876543213",
-  phoneHref: "tel:+9876543213",
-  whatsapp: "9876543213", // country code + number, digits only
+  phone: "+91 823970018",
+  phoneHref: "tel:+823970018",
+  whatsapp: "823970018", // country code + number, digits only
   email: "info@thewildexperts.com",
   address: "Jaipur, Rajasthan, India",
   logo: "/images/logo.png",
