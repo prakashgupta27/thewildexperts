@@ -1,6 +1,6 @@
 # Claude Code ToolBox — MCP & Skills awareness
 
-_Generated: 2026-12-13T10:22:58.872Z_
+_Generated: 2026-12-16T09:09:22.960Z_
 
 ## How to use this report
 
@@ -13,9 +13,9 @@ _Generated: 2026-12-13T10:22:58.872Z_
 
 ## MCP — workspace
 
-Workspace `mcp.json` _(folder: thewildexperts)_
+Workspace `mcp.json` _(folder: thewildexperts 2)_
 
-- **/Users/macbook/Desktop/newfolder/thewildexperts/.mcp.json** — _File missing_
+- **/Users/macbook/Downloads/thewildexperts 2/.mcp.json** — _File missing_
 
 _No active workspace servers in mcp.json._
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeroMap from "@/components/HeroMap";
 import SafariFinder from "@/components/SafariFinder";
+import SafariChase from "@/components/SafariChase";
 import { Contact, Facilities, Locations, Reviews, SafariGrid, Stats, Timings } from "@/components/Sections";
 import { ArrowIcon } from "@/components/Icons";
 import { safaris } from "@/lib/safaris";
@@ -35,6 +36,7 @@ export default function Home() {
       </section>
 
       <Stats />
+      <SafariChase />
       <SafariGrid />
       <Timings />
       <Facilities />

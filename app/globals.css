@@ -1096,3 +1096,159 @@ html[data-theme="dark"] .legal__contact a { color: var(--sand-400); }
 html[data-theme="dark"] .footer { background: #080d0a; }
 html[data-theme="dark"] .footer .nav__brand img { background: rgba(255, 255, 255, 0.92); }
 html[data-theme="dark"] .skeleton { background: linear-gradient(90deg, #152019 25%, #1e2e24 50%, #152019 75%); background-size: 200% 100%; }
+
+
+/* ---------- Safari chase strip (components/SafariChase.tsx) ---------- */
+.chase {
+  --s: 1;
+  --chase-sky: linear-gradient(180deg, var(--sand-50) 0%, var(--sand-100) 100%);
+  --chase-hill: var(--sand-200);
+  --chase-tree: var(--cactus-700);
+  --chase-ground: #ecd3a6;
+  --chase-grass-back: var(--cactus-300);
+  --chase-grass-front: var(--cactus-700);
+  --chase-paint: var(--cactus-700);
+  --gait: 1.1s;   /* keep in sync with GAIT in SafariChase.tsx */
+  --wheel: 1.7s;  /* one wheel turn at the walking pace */
+  --chase-ink: #3a2412;
+  position: relative; overflow: hidden; isolation: isolate; container-type: inline-size;
+  height: clamp(200px, 20vw, 280px);
+  background: var(--chase-sky);
+  border-bottom: 1px solid var(--color-border);
+}
+.chase__hills { position: absolute; left: 0; bottom: 26px; width: 100%; height: 58%; z-index: 0; }
+.chase__hills > path { fill: var(--chase-hill); opacity: 0.55; }
+.chase__acacia { stroke: var(--chase-tree); fill: var(--chase-tree); stroke-width: 3; stroke-linecap: round; opacity: 0.28; }
+.chase__track { position: absolute; left: 0; bottom: 0; width: 100%; height: 44px; z-index: 1; }
+.chase__track path { fill: var(--chase-ground); stroke: var(--sand-700); stroke-width: 1.5; stroke-opacity: 0.45; vector-effect: non-scaling-stroke; }
+.chase__grass { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.chase__grass path { transform-box: fill-box; transform-origin: 50% 100%; animation: chase-sway 3.2s ease-in-out infinite alternate; }
+.chase__grass--back { bottom: 20px; height: 46px; z-index: 1; fill: var(--chase-grass-back); opacity: 0.7; }
+.chase__grass--front { bottom: -4px; height: 32px; z-index: 3; fill: var(--chase-grass-front); }
+
+/* The pair runs from fully off the left edge to fully off the right edge. */
+.chase__run {
+  position: absolute; left: 0; bottom: 12px; z-index: 2;
+  display: flex; align-items: flex-end; gap: calc(120px * var(--s));
+  animation: chase-run 30s linear infinite;
+  will-change: transform;
+}
+.chase__lead { animation: chase-gap 9s ease-in-out infinite alternate; }
+
+/* Leopard: a slow lateral-sequence walk with two-segment legs.
+   Rotations are about each joint's local origin (default view-box transform box).
+   Coat colours live in gradients inside the SVG; these rules only add ink and motion. */
+.leopard { display: block; width: calc(300px * var(--s)); overflow: visible; }
+.leopard__all { animation: leo-bob calc(var(--gait) / 2) ease-in-out infinite; }
+.leopard__ink { fill: #1c120a; }
+.leopard__edge { stroke: #7a4a1c; stroke-width: 0.6; stroke-opacity: 0.45; stroke-linejoin: round; }
+.leopard__glint { fill: #fffbe9; }
+.leopard__rosette { fill: #b26c26; fill-opacity: 0.8; stroke: #1c120a; stroke-linecap: round; stroke-linejoin: round; }
+.leopard__contour { fill: none; stroke: #5e3815; stroke-width: 2.5; stroke-linecap: round; opacity: 0.14; }
+.leopard__ear-in { fill: #ecd6b0; }
+.leopard__ear-back { fill: #22160c; }
+.leopard__ear-fur { stroke: #c9a36b; stroke-width: 0.8; stroke-linecap: round; opacity: 0.7; }
+.leopard__jaw { fill: #efd8ab; opacity: 0.85; }
+.leopard__brow { fill: #8f5a22; opacity: 0.45; }
+.leopard__eye-patch { fill: #f2e2c0; opacity: 0.85; }
+.leopard__eye-lid { fill: #1a1008; }
+.leopard__eye-shade { fill: none; stroke: #5a3a10; stroke-width: 2.2; opacity: 0.45; }
+.leopard__mark { fill: #1a1008; }
+.leopard__nostril { fill: none; stroke: #3a1c14; stroke-width: 1.3; stroke-linecap: round; }
+.leopard__lip { fill: none; stroke: #1a1008; stroke-width: 1.6; stroke-linecap: round; }
+.leopard__profile { fill: none; stroke: #6e4218; stroke-width: 0.9; stroke-opacity: 0.55; stroke-linejoin: round; stroke-linecap: round; }
+.leopard__muzzle { fill: #f7eedc; }
+.leopard__nose { fill: #b46a58; stroke: #4a2418; stroke-width: 0.8; }
+.leopard__line { fill: none; stroke: #1c120a; stroke-width: 1.2; stroke-linecap: round; }
+.leopard__pupil { fill: #120b06; }
+.leopard__whisker { fill: none; stroke: #fbf6ea; stroke-width: 0.55; stroke-linecap: round; opacity: 0.9; }
+.leopard__toe { stroke: #7a5226; stroke-width: 0.6; stroke-linecap: round; opacity: 0.7; }
+.leopard__scapula { transform-origin: 200px 44px; animation: leo-scap var(--gait) ease-in-out infinite; animation-delay: calc(var(--gait) * -0.25); }
+.leopard__tail { transform-origin: 84px 54px; animation: leo-tail calc(var(--gait) * 2) ease-in-out infinite alternate; }
+.leopard__tail-fur { fill: none; stroke: #c98d40; stroke-width: 8.5; stroke-linecap: round; }
+.leopard__tail-under { fill: none; stroke: #ecd3a4; stroke-width: 3; stroke-linecap: round; transform: translate(1px, 2.5px); opacity: 0.8; }
+.leopard__tail-tip { fill: none; stroke: #1c120a; stroke-width: 8.5; stroke-linecap: round; }
+.leopard__head { transform-origin: 246px 66px; animation: leo-nod calc(var(--gait) / 2) ease-in-out infinite; }
+.leopard__fore-up, .leopard__fore-lo, .leopard__hind-up, .leopard__hind-lo { animation: var(--gait) linear infinite; }
+.leopard__fore-up { animation-name: leo-fore-up; }
+.leopard__fore-lo { animation-name: leo-fore-lo; }
+.leopard__hind-up { animation-name: leo-hind-up; }
+.leopard__hind-lo { animation-name: leo-hind-lo; }
+
+/* Jeep: white soft-top Gypsy */
+.jeep { display: block; width: calc(320px * var(--s)); overflow: visible; }
+.jeep__chassis { animation: jeep-bob 0.36s ease-in-out infinite alternate; }
+.jeep__paint { fill: #f5f4ef; stroke: #9c988d; stroke-width: 1.5; stroke-linejoin: round; }
+.jeep__canvas { fill: #dedad0; stroke: #9c988d; stroke-width: 1.5; }
+.jeep__glass { fill: #9fb7c4; fill-opacity: 0.55; stroke: #6e6a60; stroke-width: 1.5; }
+.jeep__pillar { stroke: #4a463e; stroke-width: 3; stroke-linecap: round; }
+.jeep__belt { stroke: #22201c; stroke-width: 4; }
+.jeep__seam { fill: none; stroke: #b9b5aa; stroke-width: 1.4; }
+.jeep__handle { stroke: #3a3732; stroke-width: 3; stroke-linecap: round; }
+.jeep__seat { fill: #22201c; }
+.jeep__bumper { fill: #2a2825; }
+.jeep__flare { fill: none; stroke: #b4b1a8; stroke-width: 7; }
+.jeep__taillight { fill: #c8553d; }
+.jeep__indicator { fill: #e8a33d; }
+.jeep__tyre { fill: #1d1b19; }
+.jeep__tread { fill: none; stroke: #33302c; stroke-width: 2; stroke-dasharray: 3 3; }
+.jeep__spin { animation: chase-spin var(--wheel) linear infinite; }
+.jeep__rim { fill: #f2f1ec; }
+.jeep__rim-ring { fill: none; stroke: #b8b4aa; stroke-width: 1.2; }
+.jeep__rim-hole { fill: #5f5b52; }
+.jeep__hubcap { fill: #d9d6ce; stroke: #8f8b80; stroke-width: 1; }
+.jeep__skin { fill: #c98b5b; }
+.jeep__hair { fill: #3a2412; }
+.jeep__arm { stroke: #c98b5b; stroke-width: 5; stroke-linecap: round; fill: none; }
+.jeep__cam { fill: #2a1e14; }
+.jeep__lens { fill: var(--sky-400); }
+.jeep__driver { fill: var(--cactus-500); }
+.jeep__hat { fill: var(--sand-700); }
+.jeep__flash { fill: #fffbe6; opacity: 0; transform-box: fill-box; transform-origin: center; animation: jeep-flash 3s ease-out infinite; filter: drop-shadow(0 0 6px #fff6c8); }
+.jeep__dust circle { fill: var(--sand-400); opacity: 0; transform-box: fill-box; transform-origin: center; animation: jeep-dust 1.1s ease-out infinite; }
+.jeep__dust circle:nth-child(2) { animation-delay: -0.37s; }
+.jeep__dust circle:nth-child(3) { animation-delay: -0.74s; }
+
+@keyframes chase-run { from { transform: translateX(-100%); } to { transform: translateX(100cqw); } }
+@keyframes chase-gap { from { transform: translateX(0); } to { transform: translateX(calc(80px * var(--s))); } }
+@keyframes chase-sway { from { transform: skewX(-5deg); } to { transform: skewX(6deg); } }
+@keyframes chase-spin { to { transform: rotate(360deg); } }
+@keyframes leo-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.6px); } }
+@keyframes leo-nod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes leo-scap { 0%, 100% { transform: translateY(2.5px); } 30% { transform: translateY(-2.5px); } 70% { transform: translateY(3px); } }
+@keyframes leo-tail { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+/* stance 0-60% (paw planted, sweeps back), swing 60-100% (paw lifts and reaches forward) */
+@keyframes leo-fore-up { 0% { transform: rotate(-24deg); } 60% { transform: rotate(20deg); } 72% { transform: rotate(14deg); } 88% { transform: rotate(-30deg); } 100% { transform: rotate(-24deg); } }
+@keyframes leo-fore-lo { 0%, 52% { transform: rotate(0deg); } 64% { transform: rotate(38deg); } 76% { transform: rotate(78deg); } 90% { transform: rotate(8deg); } 100% { transform: rotate(0deg); } }
+@keyframes leo-hind-up { 0% { transform: rotate(-36deg); } 60% { transform: rotate(10deg); } 74% { transform: rotate(-2deg); } 90% { transform: rotate(-42deg); } 100% { transform: rotate(-36deg); } }
+@keyframes leo-hind-lo { 0% { transform: rotate(30deg); } 50% { transform: rotate(36deg); } 64% { transform: rotate(62deg); } 78% { transform: rotate(70deg); } 92% { transform: rotate(26deg); } 100% { transform: rotate(30deg); } }
+@keyframes jeep-bob { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+@keyframes jeep-flash {
+  0%, 100% { opacity: 0; transform: scale(0.2); }
+  3% { opacity: 1; transform: scale(1); }
+  10% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes jeep-dust {
+  0% { opacity: 0.55; transform: translate(0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(-46px, -14px) scale(2.2); }
+}
+
+@media (max-width: 640px) { .chase { --s: 0.62; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chase *, .chase__run { animation: none !important; }
+  .chase__run { transform: translateX(calc(50cqw - 50%)); }
+}
+
+html[data-theme="dark"] .chase {
+  --chase-sky: linear-gradient(180deg, #0c130f 0%, #101914 100%);
+  --chase-hill: #1c3a27;
+  --chase-tree: var(--cactus-300);
+  --chase-ground: #2a2418;
+  --chase-grass-back: #2f6440;
+  --chase-grass-front: #4e8a55;
+  --chase-paint: var(--cactus-500);
+}
+html[data-theme="dark"] .jeep__cam { fill: #4a4540; }
+html[data-theme="dark"] .jeep__seat { fill: #3b3733; }
+html[data-theme="dark"] .jeep__hair { fill: #5a3a22; }
