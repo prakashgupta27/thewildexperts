@@ -23,6 +23,10 @@ export type Safari = {
   sections: { title: string; body: string }[];
   highlights: string[];
   timings: { label: string; value: string }[];
+  pricing?: {
+    rows: { type: string; subtitle: string; indian: string; nonIndian: string }[];
+    notes: string[];
+  };
   includes: string[];
   image: string;
   /** landscape version, used for wide (desktop) backgrounds */
@@ -31,19 +35,29 @@ export type Safari = {
   faq: { q: string; a: string }[];
 };
 
-const gallery = (img: string, name: string) => [
-  { src: img, alt: `${name} – wildlife sighting` },
-  { src: img, alt: `${name} – safari jeep trail` },
-  { src: img, alt: `${name} – golden hour in the forest` },
-  { src: img, alt: `${name} – close encounter` },
-  { src: img, alt: `${name} – guests on safari` },
-];
-
 const defaultTimings = [
   { label: "Morning shift (Oct – Mar)", value: "6:30 AM – 9:30 AM" },
   { label: "Evening shift (Oct – Mar)", value: "2:30 PM – 5:30 PM" },
   { label: "Morning shift (Apr – Jun)", value: "6:00 AM – 9:00 AM" },
   { label: "Evening shift (Apr – Jun)", value: "3:30 PM – 6:30 PM" },
+];
+
+const leopardSafariPricing: Safari["pricing"] = {
+  rows: [
+    { type: "Sharing Gypsy", subtitle: "Per Person", indian: "₹1,500", nonIndian: "₹2,500" },
+    { type: "Private Gypsy", subtitle: "Full Gypsy", indian: "₹8,000", nonIndian: "₹15,000" },
+  ],
+  notes: [
+    "One Gypsy can accommodate a maximum of 6 guests.",
+    "Private Gypsy booking is available for up to 6 guests.",
+    "Sharing safari is charged per person.",
+    "Prices are applicable for both Jhalana and Amagarh Leopard Safari.",
+  ],
+};
+
+const tigerReserveNotes = [
+  "Gypsy: Maximum 6 guests per vehicle.",
+  "Canter: Maximum 20 guests per vehicle.",
 ];
 
 export const safaris: Safari[] = [
@@ -79,10 +93,17 @@ export const safaris: Safari[] = [
     ],
     highlights: ["Highest leopard density in Rajasthan", "15 minutes from Jaipur city", "Open gypsy with expert naturalist", "Great for first-time safaris"],
     timings: defaultTimings,
+    pricing: leopardSafariPricing,
     includes: ["Safari permit & booking", "Hotel pick-up & drop", "Open safari gypsy", "Expert naturalist guide", "Water & snacks"],
-    image: "/images/our-safari-location/jhalana-animal.jpg",
-    imageWide: "/images/our-safari-location/jhalana-animal-landscape.jpg",
-    gallery: gallery("/images/our-safari-location/jhalana-animal.jpg", "Jhalana Leopard Safari"),
+    image: "/images/our-safari-location/jhalana-animal.webp",
+    imageWide: "/images/our-safari-location/jhalana-animal-landscape.webp",
+    gallery: [
+      { src: "/images/jhalana safari/Indian Leopard.webp", alt: "Jhalana Leopard Safari – Indian leopard" },
+      { src: "/images/jhalana safari/Open Jeep Safari.webp", alt: "Jhalana Leopard Safari – open jeep safari" },
+      { src: "/images/jhalana safari/aravali hills.webp", alt: "Jhalana Leopard Safari – Aravalli hills" },
+      { src: "/images/jhalana safari/Striped Hyena.webp", alt: "Jhalana Leopard Safari – striped hyena" },
+      { src: "/images/jhalana safari/Indian Peafowl (Peacock).webp", alt: "Jhalana Leopard Safari – Indian peafowl" },
+    ],
     faq: [
       { q: "What are the chances of seeing a leopard?", a: "Jhalana has one of the highest sighting rates in India. While nature is never guaranteed, most of our guests see a leopard within one or two drives." },
       { q: "Is Jhalana safe for children?", a: "Yes. Drives follow forest department rules in sturdy gypsies with trained drivers and guides. Children of all ages are welcome." },
@@ -120,10 +141,17 @@ export const safaris: Safari[] = [
     ],
     highlights: ["Less crowded, more personal", "Sunset views over Jaipur", "Ancient temple & fort backdrop", "Combine with Jhalana for better odds"],
     timings: defaultTimings,
+    pricing: leopardSafariPricing,
     includes: ["Safari permit & booking", "Hotel pick-up & drop", "Open safari gypsy", "Expert naturalist guide", "Water & snacks"],
-    image: "/images/our-safari-location/amagarh-animal.jpg",
-    imageWide: "/images/our-safari-location/amagarh-animal-landscape.png",
-    gallery: gallery("/images/our-safari-location/amagarh-animal.jpg", "Amagarh Leopard Safari"),
+    image: "/images/our-safari-location/amagarh-animal.webp",
+    imageWide: "/images/our-safari-location/amagarh-animal-landscape.webp",
+    gallery: [
+      { src: "/images/amagrah/Indian Leopard.webp", alt: "Amagarh Leopard Safari – Indian leopard" },
+      { src: "/images/amagrah/  Open Gypsy Jeep Safari .webp", alt: "Amagarh Leopard Safari – open gypsy jeep safari" },
+      { src: "/images/amagrah/Historic Amagarh Fort .webp", alt: "Amagarh Leopard Safari – historic Amagarh Fort" },
+      { src: "/images/amagrah/Striped Hyena.webp", alt: "Amagarh Leopard Safari – striped hyena" },
+      { src: "/images/amagrah/ Indian Peacock & Birdlife.webp", alt: "Amagarh Leopard Safari – Indian peacock and birdlife" },
+    ],
     faq: [
       { q: "How is Amagarh different from Jhalana?", a: "Amagarh is hillier and quieter with fewer vehicles. Jhalana has slightly higher sighting rates. Both are excellent." },
       { q: "Can I visit Galtaji temple too?", a: "Yes. We can add a short temple stop before or after your safari on request." },
@@ -166,10 +194,24 @@ export const safaris: Safari[] = [
       { label: "Morning shift (Mar – Jun)", value: "6:00 AM – 9:30 AM" },
       { label: "Evening shift (Mar – Jun)", value: "3:00 PM – 6:30 PM" },
     ],
+    pricing: {
+      rows: [
+        { type: "Gypsy Safari (Sharing)", subtitle: "Per Person", indian: "₹3,000", nonIndian: "₹6,500" },
+        { type: "Full Private Gypsy", subtitle: "6 Guests", indian: "₹18,000", nonIndian: "₹39,000" },
+        { type: "Canter Safari (Sharing)", subtitle: "Per Person", indian: "₹1,800", nonIndian: "₹4,500" },
+      ],
+      notes: tigerReserveNotes,
+    },
     includes: ["Zone booking & permits", "Jaipur ⇄ Ranthambore transfers", "Gypsy or canter safari", "Hotel stay options", "Meals on request"],
-    image: "/images/our-safari-location/ranthambore-animal.jpg",
-    imageWide: "/images/our-safari-location/ranthambore-animal-landscape.jpg",
-    gallery: gallery("/images/our-safari-location/ranthambore-animal.jpg", "Ranthambore Tiger Safari"),
+    image: "/images/our-safari-location/ranthambore-animal.webp",
+    imageWide: "/images/our-safari-location/ranthambore-animal-landscape.webp",
+    gallery: [
+      { src: "/images/ranthambore/Royal Bengal Tiger.webp", alt: "Ranthambore Tiger Safari – Royal Bengal tiger" },
+      { src: "/images/ranthambore/Open Jeep Safari.webp", alt: "Ranthambore Tiger Safari – open jeep safari" },
+      { src: "/images/ranthambore/Historic Ranthambore Fort.webp", alt: "Ranthambore Tiger Safari – historic Ranthambore Fort" },
+      { src: "/images/ranthambore/Padam Talao Lake.webp", alt: "Ranthambore Tiger Safari – Padam Talao Lake" },
+      { src: "/images/ranthambore/Other Wildlife – Deer & Leopards.webp", alt: "Ranthambore Tiger Safari – deer and leopards" },
+    ],
     faq: [
       { q: "How far is Ranthambore from Jaipur?", a: "About 160 km, roughly 3 hours by road. We provide luxury vehicles with chauffeurs for the transfer." },
       { q: "Which zone is best?", a: "Zones 1–6 are core areas with frequent tiger sightings. We book the best available zone for your dates." },
@@ -207,10 +249,24 @@ export const safaris: Safari[] = [
     ],
     highlights: ["Tiger reintroduction success story", "Historic Kankwari Fort", "Quiet, uncrowded trails", "Easy from Jaipur & Delhi"],
     timings: defaultTimings,
+    pricing: {
+      rows: [
+        { type: "Gypsy Safari (Sharing)", subtitle: "Per Person", indian: "₹2,500", nonIndian: "₹4,500" },
+        { type: "Full Private Gypsy", subtitle: "6 Guests", indian: "₹15,000", nonIndian: "₹27,000" },
+        { type: "Canter Safari (Sharing)", subtitle: "Per Person", indian: "₹1,800", nonIndian: "₹3,500" },
+      ],
+      notes: tigerReserveNotes,
+    },
     includes: ["Safari permit & booking", "Jaipur ⇄ Sariska transfers", "Open safari gypsy", "Expert naturalist guide", "Stay options"],
-    image: "/images/our-safari-location/sarikha-animal.jpg",
-    imageWide: "/images/our-safari-location/sariska-animal-landscape.jpg",
-    gallery: gallery("/images/our-safari-location/sarikha-animal.jpg", "Sariska Tiger Safari"),
+    image: "/images/our-safari-location/sarikha-animal.webp",
+    imageWide: "/images/our-safari-location/sariska-animal-landscape.webp",
+    gallery: [
+      { src: "/images/sariska/Royal Bengal Tiger.webp", alt: "Sariska Tiger Safari – Royal Bengal tiger" },
+      { src: "/images/sariska/  Open Gypsy Jeep Safari .webp", alt: "Sariska Tiger Safari – open gypsy jeep safari" },
+      { src: "/images/sariska/Historic Kankwari Fort.webp", alt: "Sariska Tiger Safari – historic Kankwari Fort" },
+      { src: "/images/sariska/Indian Leopard.webp", alt: "Sariska Tiger Safari – Indian leopard" },
+      { src: "/images/sariska/Indian Peacock & Birdlife.webp", alt: "Sariska Tiger Safari – Indian peacock and birdlife" },
+    ],
     faq: [
       { q: "Are tiger sightings common in Sariska?", a: "Sightings are less frequent than Ranthambore but the reserve is peaceful and rich in other wildlife. Multiple safaris improve your chances." },
       { q: "Can I do Sariska as a day trip?", a: "Yes. We offer same-day trips from Jaipur with a morning or evening safari." },
@@ -252,9 +308,15 @@ export const safaris: Safari[] = [
       { label: "Afternoon session", value: "2:00 PM – 5:00 PM" },
     ],
     includes: ["Entry & activity booking", "Hotel pick-up & drop", "Guide & mahout interaction", "Fruit for feeding", "Water & snacks"],
-    image: "/images/our-safari-location/hathi-gaon-animal.jpg",
-    imageWide: "/images/our-safari-location/hathi-gaon-animal-landscpae.jpg",
-    gallery: gallery("/images/our-safari-location/hathi-gaon-animal.jpg", "Elephant Village Hathi Gaon"),
+    image: "/images/our-safari-location/hathi-gaon-animal.webp",
+    imageWide: "/images/our-safari-location/hathi-gaon-animal-landscpae.webp",
+    gallery: [
+      { src: "/images/hathi gaon /Indian Elephant.webp", alt: "Elephant Village Hathi Gaon – Indian elephant" },
+      { src: "/images/hathi gaon /Elephant Bathing Experience.webp", alt: "Elephant Village Hathi Gaon – elephant bathing experience" },
+      { src: "/images/hathi gaon /Elephant Feeding Experience.webp", alt: "Elephant Village Hathi Gaon – elephant feeding experience" },
+      { src: "/images/hathi gaon /Mahout & Elephant Bond.webp", alt: "Elephant Village Hathi Gaon – mahout and elephant bond" },
+      { src: "/images/our-safari-location/hathi-gaon-animal.webp", alt: "Elephant Village Hathi Gaon – Amer elephant village" },
+    ],
     faq: [
       { q: "Is it suitable for young children?", a: "Yes. It is one of our most popular family experiences, always supervised by experienced mahouts." },
       { q: "How long should I plan?", a: "Two to three hours is ideal. Add Amer Fort to make it a half-day trip." },

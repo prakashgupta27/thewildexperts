@@ -15,7 +15,7 @@ export default function Footer() {
       {/* Decorative background photo, served by next/image as WebP/AVIF and
           lazy-loaded (the footer is never in the first screen). */}
       <div className="footer__bg" aria-hidden>
-        <Image src="/images/footer-bg-image.jpeg" alt="" fill sizes="100vw" />
+        <Image src="/images/footer-bg-image.webp" alt="" fill sizes="100vw" />
       </div>
       <div className="container footer__grid">
         <div className="footer__brand">

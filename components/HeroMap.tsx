@@ -5,9 +5,9 @@ import { safaris } from "@/lib/safaris";
 // Rajasthan-shaped photo collage for the hero, split into tiles like a
 // mosaic, with pulsing pins for each safari. Pure SVG + CSS: no JS needed.
 const tiles = [
-  { id: "t1", x: 0, y: 0, w: 262, h: MAP_H, tone: "tone-desert", img: optimized("/images/our-safari-location/jhalana-animal-landscape.jpg", 1080) },
-  { id: "t2", x: 262, y: 0, w: MAP_W - 262, h: 228, tone: "tone-natural", img: optimized("/images/our-safari-location/ranthambore-animal-landscape.jpg", 828) },
-  { id: "t3", x: 262, y: 228, w: MAP_W - 262, h: MAP_H - 228, tone: "tone-forest", img: optimized("/images/our-safari-location/hathi-gaon-animal-landscpae.jpg", 828) },
+  { id: "t1", x: 0, y: 0, w: 262, h: MAP_H, imgX: -10, imgY: 110, imgW: 262 + 40, imgH: MAP_H - 110, fill: "#121710", tone: "tone-desert", img: optimized("/images/ranthambore-tiger.webp", 1080) },
+  { id: "t2", x: 262, y: 0, w: MAP_W - 262, h: 228, imgX: 262 - 140, imgY: -35, imgW: MAP_W - 262 + 170, imgH: 228 + 70, tone: "tone-natural", img: optimized("/images/dear-image.webp", 828) },
+  { id: "t3", x: 262, y: 228, w: MAP_W - 262, h: MAP_H - 228, tone: "tone-forest", img: optimized("/images/our-safari-location/hathi-gaon-animal-landscpae.webp", 828) },
 ];
 
 export default function HeroMap() {
@@ -35,12 +35,13 @@ export default function HeroMap() {
         <g clipPath="url(#raj-clip)">
           {tiles.map((t) => (
             <g key={t.id} clipPath={`url(#clip-${t.id})`} className={`hero-map__tile ${t.tone}`}>
+              {"fill" in t && t.fill && <rect x={t.x} y={t.y} width={t.w} height={t.h} fill={t.fill} />}
               <image
                 href={t.img}
-                x={t.x - 30}
-                y={t.y - 30}
-                width={t.w + 60}
-                height={t.h + 60}
+                x={t.imgX ?? t.x - 30}
+                y={t.imgY ?? t.y - 30}
+                width={t.imgW ?? t.w + 60}
+                height={t.imgH ?? t.h + 60}
                 preserveAspectRatio="xMidYMid slice"
               />
             </g>

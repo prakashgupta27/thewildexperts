@@ -1097,6 +1097,79 @@ html[data-theme="dark"] .footer { background: #080d0a; }
 html[data-theme="dark"] .footer .nav__brand img { background: rgba(255, 255, 255, 0.92); }
 html[data-theme="dark"] .skeleton { background: linear-gradient(90deg, #152019 25%, #1e2e24 50%, #152019 75%); background-size: 200% 100%; }
 
+/* ---------- Safari Price List ---------- */
+.price-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.price-table th,
+.price-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.price-table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+}
+.price-table th:not(:first-child),
+.price-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.price-table td strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+.price-table td span {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+.price-table td b {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sand-700);
+}
+.price-notes {
+  padding: 1.15rem 1.25rem 1.3rem;
+  background: var(--color-surface-alt);
+}
+.price-notes h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--color-text);
+}
+.price-notes ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+@media (max-width: 520px) {
+  .price-table th,
+  .price-table td {
+    padding: 0.85rem 0.9rem;
+  }
+}
+html[data-theme="dark"] .price-table td b {
+  color: var(--sand-400);
+}
+
 
 /* ---------- Safari chase strip (components/SafariChase.tsx) ---------- */
 .chase {
