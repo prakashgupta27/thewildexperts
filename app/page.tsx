@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroMap from "@/components/HeroMap";
 import SafariFinder from "@/components/SafariFinder";
@@ -5,6 +6,26 @@ import SafariChase from "@/components/SafariChase";
 import { Contact, Facilities, Locations, Reviews, SafariGrid, Stats, Timings } from "@/components/Sections";
 import { ArrowIcon } from "@/components/Icons";
 import { safaris } from "@/lib/safaris";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "The Wild Experts | Jhalana, Amagarh, Ranthambore & Sariska Safari Booking",
+  description:
+    "Book Jhalana & Amagarh leopard safaris in Jaipur, Ranthambore & Sariska tiger safaris, and Hathi Gaon Elephant Village with The Wild Experts. Transparent gypsy & canter prices.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "The Wild Experts | Rajasthan Wildlife Safaris",
+    description: site.description,
+    url: "/",
+    images: [{ url: site.image, alt: "Leopard resting in Jhalana forest, Jaipur" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Wild Experts | Rajasthan Wildlife Safaris",
+    description: site.description,
+    images: [site.image],
+  },
+};
 
 export default function Home() {
   return (

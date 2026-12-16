@@ -2,11 +2,26 @@ import type { Metadata } from "next";
 import { SafariCard, SectionHead, Locations, Contact } from "@/components/Sections";
 import { safaris } from "@/lib/safaris";
 
+import { site } from "@/lib/site";
+
 export const metadata: Metadata = {
   title: "Safari Details – Jhalana, Amagarh, Ranthambore, Sariska & Hathi Gaon",
   description:
-    "Compare all Rajasthan safaris by The Wild Experts: Jhalana & Amagarh leopard safaris, Ranthambore & Sariska tiger safaris and the Elephant Village in Amer. Timings, locations and booking.",
+    "Compare all Rajasthan safaris by The Wild Experts: Jhalana & Amagarh leopard safaris, Ranthambore & Sariska tiger safaris and the Elephant Village in Amer. Prices, timings, locations and booking.",
   alternates: { canonical: "/safaris" },
+  openGraph: {
+    title: "All Rajasthan Safaris | The Wild Experts",
+    description:
+      "Compare Jhalana, Amagarh, Ranthambore, Sariska and Hathi Gaon safaris with gypsy & canter pricing, timings and instant booking.",
+    url: "/safaris",
+    images: [{ url: site.image, alt: "Rajasthan wildlife safari" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All Rajasthan Safaris | The Wild Experts",
+    description: "Compare Jhalana, Amagarh, Ranthambore, Sariska and Hathi Gaon safaris.",
+    images: [site.image],
+  },
 };
 
 export default function SafarisPage() {

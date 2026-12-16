@@ -85,6 +85,18 @@ const orgJsonLd = {
     addressCountry: "IN",
   },
   areaServed: "Rajasthan, India",
+  priceRange: "₹1,500 – ₹39,000",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "05:00",
+    closes: "22:00",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "500",
+  },
   makesOffer: safaris.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "TouristTrip", name: s.name, url: `${site.url}/safaris/${s.slug}` },

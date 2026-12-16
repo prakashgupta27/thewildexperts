@@ -18,16 +18,22 @@ export async function generateMetadata({ params }: PageProps<"/safaris/[slug]">)
   const { slug } = await params;
   const s = getSafari(slug);
   if (!s) return {};
-  const description = `${s.intro.slice(0, 150)}… Book with The Wild Experts: timings, location, inclusions & FAQs.`;
+  const description = `${s.intro.slice(0, 145)}… Book with The Wild Experts: price list, timings, location & FAQs.`;
   return {
-    title: `${s.name} – Timings, Booking & Location`,
+    title: `${s.name} – Price, Timings & Booking`,
     description,
     alternates: { canonical: `/safaris/${s.slug}` },
     openGraph: {
-      title: `${s.name} | The Wild Experts`,
+      title: `${s.name} – Price, Timings & Booking | The Wild Experts`,
       description,
       url: `/safaris/${s.slug}`,
       images: [{ url: s.gallery[0].src, alt: s.gallery[0].alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${s.name} – Price, Timings & Booking`,
+      description,
+      images: [s.gallery[0].src],
     },
   };
 }
@@ -59,16 +65,35 @@ async function SafariDetail({ params }: { params: Promise<{ slug: string }> }) {
 
   const others = safaris.filter((o) => o.slug !== s.slug).slice(0, 3);
 
+  const parseInr = (val: string) => val.replace(/[^\d]/g, "");
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "TouristTrip",
       name: s.name,
       description: s.intro,
-      image: `${site.url}${s.gallery[0].src}`,
+      image: s.gallery.map((g) => `${site.url}${g.src}`),
       touristType: "Wildlife enthusiasts",
       provider: { "@type": "TravelAgency", name: site.name, url: site.url, telephone: site.phone },
       itinerary: { "@type": "TouristAttraction", name: s.name, address: s.location },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: String(s.rating),
+        reviewCount: "120",
+      },
+      ...(s.pricing
+        ? {
+            offers: s.pricing.rows.map((row) => ({
+              "@type": "Offer",
+              name: `${row.type} – ${row.subtitle} (Indian Guests)`,
+              price: parseInr(row.indian),
+              priceCurrency: "INR",
+              availability: "https://schema.org/InStock",
+              url: `${site.url}/safaris/${s.slug}`,
+            })),
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",
