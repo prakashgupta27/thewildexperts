@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, site, whatsappLink } from "@/lib/site";
 import { CloseIcon, MenuIcon, WhatsAppIcon } from "./Icons";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -45,6 +46,7 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__actions">
+          <ThemeToggle />
           <Link href="/#contact" className="btn btn--ghost nav__contact">Contact</Link>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
             <WhatsAppIcon className="btn__icon" /> Book Now
