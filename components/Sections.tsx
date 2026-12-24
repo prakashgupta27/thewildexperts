@@ -47,7 +47,7 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className="stats" aria-label="The Wild Experts in numbers">
+    <section className="stats" aria-label="The Wild Expert in numbers">
       <div className="container stats__wrap">
         <p className="stats__intro" data-reveal>
           <span className="eyebrow">By the numbers</span>
@@ -215,7 +215,7 @@ export function Facilities() {
 // Google / TripAdvisor profile) before going live.
 const reviews = [
   { name: "Ananya & Rohit", from: "Mumbai", safari: "Jhalana Leopard Safari", text: "We saw a leopard within 20 minutes! The guide knew exactly where to look. Pick-up was on time and the whole thing felt premium.", rating: 5 },
-  { name: "James Whitfield", from: "London, UK", safari: "Ranthambore Tiger Safari", text: "Two safaris, two tigers. The Wild Experts handled permits, hotel and the drive from Jaipur. Couldn't have asked for more.", rating: 5 },
+  { name: "James Whitfield", from: "London, UK", safari: "Ranthambore Tiger Safari", text: "Two safaris, two tigers. The Wild Expert handled permits, hotel and the drive from Jaipur. Couldn't have asked for more.", rating: 5 },
   { name: "Meera Iyer", from: "Bengaluru", safari: "Elephant Village", text: "My kids are still talking about bathing the elephants. Very respectful, well-organised experience. Thank you!", rating: 5 },
   { name: "Karan Malhotra", from: "Delhi", safari: "Sariska Tiger Safari", text: "Perfect weekend plan. Luxury car, great chauffeur, lovely stay and a tiger on the evening drive. Highly recommend.", rating: 5 },
   { name: "Sophie Laurent", from: "Paris, France", safari: "Amagarh Leopard Safari", text: "Quiet, beautiful hills and a leopard on the rocks at sunset. They replied on WhatsApp in minutes every time.", rating: 5 },

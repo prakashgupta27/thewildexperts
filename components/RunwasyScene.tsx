@@ -582,7 +582,7 @@ function Jeep() {
         <path d="M112 96 L112 134 M160 96 L160 134" stroke="#000" strokeOpacity="0.22" strokeWidth="1.2" />
         <rect x="148" y="104" width="8" height="2" rx="1" fill="#26361c" />
         <path d="M224 96 L296 102" stroke="#000" strokeOpacity="0.18" strokeWidth="1.2" />
-        <text x="136" y="124" className="rw-jeep-text" textAnchor="middle">THE WILD EXPERTS</text>
+        <text x="136" y="124" className="rw-jeep-text" textAnchor="middle">THE WILD EXPERT</text>
         <rect x="299" y="104" width="3.4" height="20" fill="#2b2b2b" />
         <circle cx="296" cy="111" r="5.5" className="rw-headlight" />
         <rect x="292" y="127" width="18" height="6" rx="2" fill="#2a2a2a" />

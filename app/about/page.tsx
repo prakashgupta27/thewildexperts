@@ -8,10 +8,10 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us – Rajasthan Safari Experts Since 20+ Years",
   description:
-    "Meet The Wild Experts: a Jaipur-based team with 20+ years of wildlife safari experience and 500+ happy guests. Local naturalists, luxury vehicles, chauffeurs, food and stay.",
+    "Meet The Wild Expert: a Jaipur-based team with 20+ years of wildlife safari experience and 500+ happy guests. Local naturalists, luxury vehicles, chauffeurs, food and stay.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About The Wild Experts | Jaipur Wildlife Safari Specialists",
+    title: "About The Wild Expert | Jaipur Wildlife Safari Specialists",
     description:
       "20+ years of Rajasthan wildlife safari expertise, 500+ happy guests, local naturalists, luxury vehicles and curated stays.",
     url: "/about",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About The Wild Experts | Jaipur Wildlife Safari Specialists",
+    title: "About The Wild Expert | Jaipur Wildlife Safari Specialists",
     description: "20+ years of Rajasthan wildlife safari expertise and 500+ happy guests.",
     images: [site.image],
   },
@@ -60,7 +60,7 @@ export default function AboutPage() {
           <div data-reveal>
             <SectionHead eyebrow="Our story" title="Safaris planned by people who" accent="love the wild" center={false} />
             <p className="about__text">
-              The Wild Experts began with a simple idea: a wildlife safari should feel effortless for the guest and
+              The Wild Expert began with a simple idea: a wildlife safari should feel effortless for the guest and
               respectful to the forest. What started as a few jeeps in Jaipur is now a trusted team of naturalists,
               drivers, chauffeurs and planners serving guests from across India and the world.
             </p>
