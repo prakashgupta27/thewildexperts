@@ -93,7 +93,13 @@ export default function MapExplorer({ safaris }: Props) {
           ) : null,
         )}
         <div className="explorer__veil" />
-        <span key={current.slug} className="explorer__watermark">{current.short}</span>
+        <span
+          key={current.slug}
+          className="explorer__watermark"
+          style={{ "--wm-chars": current.short.length } as React.CSSProperties}
+        >
+          {current.short}
+        </span>
       </div>
 
       <div className="explorer__side">

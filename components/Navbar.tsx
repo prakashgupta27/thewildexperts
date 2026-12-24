@@ -48,8 +48,15 @@ export default function Navbar() {
         <div className="nav__actions">
           <ThemeToggle />
           <Link href="/#contact" className="btn btn--ghost nav__contact">Contact</Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
-            <WhatsAppIcon className="btn__icon" /> Book Now
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--primary nav__book"
+            aria-label="Book Now on WhatsApp"
+          >
+            <WhatsAppIcon className="btn__icon" />
+            <span className="nav__book-text">Book Now</span>
           </a>
           <button
             className="nav__toggle"
