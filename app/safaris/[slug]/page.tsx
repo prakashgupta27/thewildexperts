@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: PageProps<"/safaris/[slug]">)
   const { slug } = await params;
   const s = getSafari(slug);
   if (!s) return {};
-  const description = `${s.intro.slice(0, 145)}… Book with The Wild Experts: price list, timings, location & FAQs.`;
+  const description = `${s.intro.slice(0, 145)}… Book with The Wild Expert: price list, timings, location & FAQs.`;
   return {
     title: `${s.name} – Price, Timings & Booking`,
     description,
     alternates: { canonical: `/safaris/${s.slug}` },
     openGraph: {
-      title: `${s.name} – Price, Timings & Booking | The Wild Experts`,
+      title: `${s.name} – Price, Timings & Booking | The Wild Expert`,
       description,
       url: `/safaris/${s.slug}`,
       images: [{ url: s.gallery[0].src, alt: s.gallery[0].alt }],

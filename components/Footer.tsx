@@ -23,7 +23,7 @@ export default function Footer() {
             <Image src={site.logo} alt={`${site.name} logo`} width={160} height={90} />
             <span>
               <strong>THE WILD</strong>
-              <em>EXPERTS</em>
+              <em>EXPERT</em>
             </span>
           </Link>
           <p>{site.tagline}. Leopard, tiger, elephant and animals experiences across Rajasthan, planned end to end by locals who live and breathe the wild.</p>

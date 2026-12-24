@@ -30,8 +30,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "The Wild Experts | Leopard & Tiger Safari in Jaipur, Rajasthan",
-    template: "%s | The Wild Experts",
+    default: "The Wild Expert | Leopard & Tiger Safari in Jaipur, Rajasthan",
+    template: "%s | The Wild Expert",
   },
   description: site.description,
   keywords: [
@@ -55,13 +55,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: site.name,
-    title: "The Wild Experts | Rajasthan Wildlife Safaris",
+    title: "The Wild Expert | Rajasthan Wildlife Safaris",
     description: site.description,
     images: [{ url: site.image, alt: "Leopard resting in Jhalana forest, Jaipur" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Wild Experts | Rajasthan Wildlife Safaris",
+    title: "The Wild Expert | Rajasthan Wildlife Safaris",
     description: site.description,
     images: [site.image],
   },

@@ -3,7 +3,7 @@ import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How The Wild Experts collects, uses and protects your personal information.",
+  description: "How The Wild Expert collects, uses and protects your personal information.",
   alternates: { canonical: "/privacy" },
 };
 

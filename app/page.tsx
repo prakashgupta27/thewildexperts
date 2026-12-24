@@ -9,19 +9,19 @@ import { safaris } from "@/lib/safaris";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "The Wild Experts | Jhalana, Amagarh, Ranthambore & Sariska Safari Booking",
+  title: "The Wild Expert | Jhalana, Amagarh, Ranthambore & Sariska Safari Booking",
   description:
-    "Book Jhalana & Amagarh leopard safaris in Jaipur, Ranthambore & Sariska tiger safaris, and Hathi Gaon Elephant Village with The Wild Experts. Transparent gypsy & canter prices.",
+    "Book Jhalana & Amagarh leopard safaris in Jaipur, Ranthambore & Sariska tiger safaris, and Hathi Gaon Elephant Village with The Wild Expert. Transparent gypsy & canter prices.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "The Wild Experts | Rajasthan Wildlife Safaris",
+    title: "The Wild Expert | Rajasthan Wildlife Safaris",
     description: site.description,
     url: "/",
     images: [{ url: site.image, alt: "Leopard resting in Jhalana forest, Jaipur" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Wild Experts | Rajasthan Wildlife Safaris",
+    title: "The Wild Expert | Rajasthan Wildlife Safaris",
     description: site.description,
     images: [site.image],
   },
@@ -44,7 +44,7 @@ export default function Home() {
             </h1>
             <p className="hero__lead">
               Leopards in the Aravalli hills, tigers among ancient ruins and gentle elephants at Amer.
-              The Wild Experts plan every moment, from permits to pick-ups.
+              The Wild Expert plans every moment, from permits to pick-ups.
             </p>
             <SafariFinder options={safaris.map(({ slug, name }) => ({ slug, name }))} />
             <div className="hero__links">

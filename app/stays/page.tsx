@@ -8,7 +8,7 @@ import { whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Stays – Private Villas for Your Rajasthan Safari",
   description:
-    "Stay in private villas with pools, lawns and hill views, close to Jhalana, Amagarh, Ranthambore and Sariska. The Wild Experts plans your stay, meals and transfers with your safari.",
+    "Stay in private villas with pools, lawns and hill views, close to Jhalana, Amagarh, Ranthambore and Sariska. The Wild Expert plans your stay, meals and transfers with your safari.",
   alternates: { canonical: "/stays" },
   openGraph: { images: [{ url: "/images/stays.webp", alt: "Private hillside villa with a pool and lawn" }] },
 };
@@ -86,7 +86,7 @@ export default function StaysPage() {
             </ul>
           </div>
           <div className="stays-cta__actions">
-            <a href={whatsappLink("Hi The Wild Experts, I want to book a villa stay with my safari.")} className="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <a href={whatsappLink("Hi The Wild Expert, I want to book a villa stay with my safari.")} className="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="btn__icon" /> Ask about stays
             </a>
             <Link href="/safaris" className="btn btn--ghost">Pair it with a safari <ArrowIcon className="btn__icon" /></Link>

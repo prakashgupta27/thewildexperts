@@ -32,7 +32,7 @@ export default function Navbar() {
           <Image src={site.logo} alt={`${site.name} logo`} width={76} height={76} priority />
           <span>
             <strong>THE WILD</strong>
-            <em>EXPERTS</em>
+            <em>EXPERT</em>
           </span>
         </Link>
 

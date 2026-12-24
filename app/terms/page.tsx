@@ -3,7 +3,7 @@ import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "The terms for booking safaris, stays and transfers with The Wild Experts in Rajasthan.",
+  description: "The terms for booking safaris, stays and transfers with The Wild Expert in Rajasthan.",
   alternates: { canonical: "/terms" },
 };
 
@@ -23,7 +23,7 @@ export default function TermsPage() {
       eyebrow="Legal"
       title="Terms &"
       accent="conditions"
-      intro="A short summary of how bookings with The Wild Experts work. Please read it before you book."
+      intro="A short summary of how bookings with The Wild Expert work. Please read it before you book."
       updated="13 December 2026"
       sections={sections}
     />
