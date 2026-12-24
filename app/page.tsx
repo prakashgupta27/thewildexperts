@@ -57,7 +57,7 @@ export default function Home() {
       </section>
 
       <Stats />
-      <SafariChase />
+      {/* <SafariChase /> */}
       <SafariGrid />
       <Timings />
       <Facilities />
