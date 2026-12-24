@@ -60,10 +60,10 @@ export default function Footer() {
       </div>
       <div className="container footer__bottom">
         <p>© <Year /> {site.name}. All rights reserved.</p>
-        <nav className="footer__legal" aria-label="Legal">
+        {/* <nav className="footer__legal" aria-label="Legal">
           <Link href="/terms">Terms &amp; Conditions</Link>
           <Link href="/privacy">Privacy Policy</Link>
-        </nav>
+        </nav> */}
       </div>
     </footer>
   );
