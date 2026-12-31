@@ -20,6 +20,7 @@ export type Safari = {
   bestTime: string;
   rating: number;
   intro: string;
+  overview: string;
   sections: { title: string; body: string }[];
   highlights: string[];
   timings: { label: string; value: string }[];
@@ -77,6 +78,8 @@ export const safaris: Safari[] = [
     rating: 4.9,
     intro:
       "India's first urban leopard reserve sits right inside Jaipur. Jhalana's dry deciduous hills are home to one of the densest leopard populations in the country, so a sighting is often just one bend in the trail away.",
+    overview:
+      "Experience an unforgettable wildlife adventure right inside the Pink City with a Jhalana Leopard Safari. Located in the rugged Aravalli foothills of Jaipur, Jhalana Leopard Reserve is celebrated as India’s first dedicated leopard conservation reserve. Spanning roughly 20 square kilometers of dry deciduous forest, this urban sanctuary is home to over 40 resident leopards, making daytime big-cat sightings remarkably frequent throughout the year. Because there are no tigers competing for territory, leopards roam boldly as the apex predators across rocky cliffs, winding trails, and forest waterholes. Visitors explore the park in open-top 4x4 Gypsy vehicles or near-silent electric safari vehicles during morning and evening shifts accompanied by expert naturalists. Alongside elusive leopards and playful cubs, travelers regularly spot striped hyenas, desert foxes, golden jackals, jungle cats, nilgai, spotted deer, and over 150 species of native and migratory birds. A major highlight of the drive is visiting Shikar Audi, a historic three-storey royal hunting lodge offering panoramic forest views. Just minutes from Jaipur International Airport and major city hotels, a Jhalana Leopard Safari delivers an accessible, thrilling half-day jungle excursion ideal for wildlife photographers, families, and nature lovers seeking authentic big-cat encounters without leaving Jaipur.",
     sections: [
       {
         title: "A leopard reserve inside the Pink City",
@@ -127,6 +130,8 @@ export const safaris: Safari[] = [
     rating: 4.8,
     intro:
       "Amagarh is Jaipur's quieter leopard forest, tucked in the hills behind the famous Galtaji monkey temple. Fewer vehicles mean a calmer, more personal experience with spectacular views of the old city.",
+    overview:
+      "Discover Jaipur’s hidden wilderness gem with an Amagarh Leopard Safari, set amidst the scenic Aravalli hills near the historic Galtaji Temple. Recognized as India’s second urban leopard reserve, Amagarh Leopard Reserve makes Jaipur the only city in the country boasting two dedicated leopard sanctuaries. Covering over 1,500 hectares of lush Dhok forest, rocky ridges, and seasonal waterfalls, this tranquil reserve shelters around 15 to 20 free-roaming Indian leopards. Unlike busier wildlife parks, Amagarh strictly limits entry to just ten open-top 4x4 Gypsies per morning and evening shift, ensuring an uncrowded, intimate jungle safari experience. As you traverse winding forest trails across three distinct safari zones, expert naturalists help you track leopards, striped hyenas, rusty-spotted cats, desert foxes, sambar deer, spotted deer, nilgai, and more than 250 resident and migratory bird species. The safari also treats visitors to breathtaking sunset vistas overlooking ancient Rajput-era landmarks, including Amagarh Fort and Raghunath Fort. Whether you are a passionate wildlife photographer or a traveler craving a peaceful nature escape near Agra Road, an Amagarh Leopard Safari blends thrilling predator tracking with rich Rajasthani heritage, dramatic ridge views, and unforgettable scenic beauty for every explorer.",
     sections: [
       {
         title: "Wild hills behind Galtaji",
@@ -177,6 +182,8 @@ export const safaris: Safari[] = [
     rating: 4.9,
     intro:
       "Ranthambore is one of the best places on earth to see a wild Bengal tiger. Tigers stroll past a 1,000-year-old fort, lakes and ruined pavilions, making every sighting look like a painting.",
+    overview:
+      "Embark on the ultimate Indian wildlife expedition with a Ranthambore Tiger Safari in Sawai Madhopur, Rajasthan. Once the private royal hunting ground of the Maharajas of Jaipur, Ranthambore National Park is globally famous for offering some of the best opportunities to spot wild Royal Bengal Tigers in their natural habitat. Spread across 392 square kilometers where the Aravalli and Vindhya hill ranges meet, the reserve features dramatic landscapes of dry deciduous forests, open grasslands, and serene lakes like Padam Talao and Malik Talao. Divided into ten distinct core and buffer safari zones, Ranthambore welcomes visitors aboard 6-seater open Jeep safaris and 20-seater Canter buses during morning and afternoon shifts from October to June. Beyond majestic tigers, the park teems with Indian leopards, sloth bears, mugger crocodiles, sambar deer, chital, and over 300 species of vibrant birds. Towering above the jungle stands the 10th-century UNESCO-listed Ranthambore Fort alongside atmospheric stone ruins and ancient temples reclaimed by nature. Blending thrilling big-cat encounters with centuries-old royal history, a Ranthambore Tiger Safari promises an iconic, bucket-list adventure in the heart of Rajasthan for wildlife photographers, families, and nature enthusiasts visiting India.",
     sections: [
       {
         title: "Where tigers rule the ruins",
@@ -239,6 +246,8 @@ export const safaris: Safari[] = [
     rating: 4.7,
     intro:
       "Sariska is a green valley in the Aravallis and a true conservation success story: tigers were reintroduced here and now thrive again. Expect quiet trails, old temples and plenty of wildlife.",
+    overview:
+      "Explore a remarkable conservation triumph on a Sariska Tiger Safari, nestled within the ancient Aravalli Hills of Rajasthan’s Alwar district. Conveniently located between Jaipur and New Delhi, Sariska Tiger Reserve spans over 1,200 square kilometers of rocky valleys, scrub-thorn woodlands, and dense Dhok forests. Historic as the first reserve in the world to successfully relocate and reintroduce wild Royal Bengal Tigers by helicopter, Sariska today supports a thriving population of more than 55 tigers. Visitors can choose between intimate 6-seater open 4x4 Gypsy safaris or budget-friendly 20-seater Canter tours across core and buffer zones during morning and evening shifts. Guided by skilled local trackers, safari-goers search for Bengal tigers, Indian leopards, striped hyenas, sloth bears, four-horned antelopes, crocodiles, and over 220 resident and migratory bird species. What sets Sariska apart is its captivating blend of wilderness and heritage, featuring centuries-old monuments tucked deep inside the forest, including Kankwari Fort, ancient temple ruins, and the sacred Pandupol Hanuman Temple. Perfect for weekend travelers, families, and wildlife enthusiasts from Delhi NCR and Jaipur, a Sariska Tiger Safari delivers an unforgettable jungle escape filled with rich biodiversity and history.",
     sections: [
       {
         title: "A valley brought back to life",
@@ -296,6 +305,8 @@ export const safaris: Safari[] = [
     rating: 4.8,
     intro:
       "Enjoy a memorable Elephant Interaction Experience with these gentle giants at Hathi Gaon near Amer Fort. All seven activities—from introduction and language learning to bathing, feeding, village ride, walking, and painting—are covered within 1 to 1.5 hours.",
+    overview:
+      "Immerse yourself in gentle giant hospitality at Elephant Village Hathi Gaon, tucked into the scenic Aravalli foothills near Amber Fort in Amer, Jaipur. Purpose-built by the Rajasthan government as a dedicated community settlement for elephants and their traditional mahout caretakers, Hathi Gaon offers travelers an authentic, heartwarming cultural and wildlife experience. Surrounded by tranquil water ponds, lush greenery, and rugged hills, this unique village allows visitors to spend quality time with rescued and cared-for Asian elephants away from crowded tourist trails. Guests can participate in enriching, hands-on activities such as feeding the elephants nutritious sugarcane and seasonal fruits, walking alongside them through scenic trails, gently scrubbing and bathing them in water pools, and learning about their daily routines, diet, and conservation from knowledgeable mahouts. Many sanctuaries within Hathi Gaon—such as Elefantastic and EleJungle—also offer organic, non-toxic herbal painting sessions and ethical, cruelty-free interaction programs designed around elephant comfort, welfare, and well-being. Conveniently located just minutes from Amer Fort along the Delhi Highway, a visit to Elephant Village Hathi Gaon is a memorable, family-friendly highlight for animal lovers, photographers, and travelers exploring Jaipur’s royal heritage.",
     sections: [
       {
         title: "Home of Amer's elephants",
