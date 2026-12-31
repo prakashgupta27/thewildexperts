@@ -291,31 +291,52 @@ export const safaris: Safari[] = [
     mapQuery: "Hathi Gaon Elephant Village, Amer, Jaipur, Rajasthan",
     lon: 75.88,
     lat: 27.0,
-    duration: "2 – 3 hours",
+    duration: "1 – 1.5 hours (90 mins)",
     bestTime: "All year (mornings are best)",
     rating: 4.8,
     intro:
-      "Meet Jaipur's gentle giants at Hathi Gaon, the elephant village near Amer Fort. Feed, bathe and learn about elephants from the families who have cared for them for generations.",
+      "Enjoy a memorable Elephant Interaction Experience with these gentle giants at Hathi Gaon near Amer Fort. All seven activities—from introduction and language learning to bathing, feeding, village ride, walking, and painting—are covered within 1 to 1.5 hours.",
     sections: [
       {
         title: "Home of Amer's elephants",
-        body: "Built for the elephants of Amer and their mahouts, Hathi Gaon is set among ponds and hills just outside Jaipur. It is a calm, hands-on experience loved by families.",
+        body: "Built for the elephants of Amer and their mahouts, Hathi Gaon is set among ponds and hills just outside Jaipur. It is a unique and memorable experience for families, couples and children.",
       },
       {
-        title: "What you'll do",
-        body: "Feed elephants fruit and sugarcane, help bathe them in the pond, paint with natural colours (on request) and hear stories from the mahouts about elephant care.",
+        title: "7 Activities Included (90 minutes total)",
+        body: "1. Introduction – Meet and interact with elephants. 2. Language Learning – Learn how to communicate with elephants. 3. Bathing – Enjoy washing and bathing the elephants. 4. Feeding – Feed elephants their favourite food. 5. Village Ride – Enjoy an elephant ride through the village. 6. Walking – Take a peaceful walk alongside the elephants. 7. Painting – Enjoy a fun and creative painting activity.",
       },
       {
         title: "Pair it with Amer Fort",
         body: "Combine your visit with Amer Fort, Panna Meena ka Kund and Jal Mahal for a perfect half-day in old Jaipur. Our chauffeur takes care of everything.",
       },
     ],
-    highlights: ["Hands-on feeding & bathing", "Ideal for kids & families", "5 minutes from Amer Fort", "Respectful, guided experience"],
+    highlights: [
+      "Introduction & Elephant Language Learning",
+      "Bathing & Feeding Favourite Food",
+      "Village Ride & Peaceful Walk Alongside",
+      "Creative Elephant Painting (All 7 in ~90 mins)",
+    ],
     timings: [
       { label: "Morning session", value: "8:00 AM – 11:00 AM" },
       { label: "Afternoon session", value: "2:00 PM – 5:00 PM" },
     ],
-    includes: ["Entry & activity booking", "Hotel pick-up & drop", "Guide & mahout interaction", "Fruit for feeding", "Water & snacks"],
+    pricing: {
+      rows: [
+        { type: "Elephant Interaction Experience", subtitle: "Per Person (All 7 Activities)", indian: "₹4,500", nonIndian: "₹6,000" },
+      ],
+      notes: [
+        "Duration: Approximately 1 to 1.5 hours (90 minutes total for all activities).",
+        "All seven activities (Introduction, Language Learning, Bathing, Feeding, Village Ride, Walking, and Painting) are included.",
+        "A unique and memorable experience for families, couples and children.",
+      ],
+    },
+    includes: [
+      "Introduction & Language Learning",
+      "Elephant Bathing & Feeding",
+      "Village Ride & Walking Alongside",
+      "Creative Painting Activity",
+      "Hotel pick-up & drop (on request)",
+    ],
     image: "/images/our-safari-location/hathi-gaon-animal.webp",
     imageWide: "/images/our-safari-location/hathi-gaon-animal-landscpae.webp",
     gallery: [
@@ -328,7 +349,8 @@ export const safaris: Safari[] = [
     faq: [
       { q: "Is it suitable for young children?", a: "Yes. It is one of our most popular family experiences, always supervised by experienced mahouts." },
       { q: "What are the best timings to visit Hathi Gaon Elephant Village?", a: "Morning sessions (8:00 AM – 11:00 AM) are cooler and great for elephant feeding and bathing, while afternoon sessions run from 2:00 PM – 5:00 PM." },
-      { q: "How long should I plan?", a: "Two to three hours is ideal. Add Amer Fort to make it a half-day trip." },
+      { q: "What is the Hathi Gaon Elephant Interaction Experience price?", a: "The experience is ₹4,500 per person for Indian guests and ₹6,000 per person for Non-Indian guests, covering all 7 activities." },
+      { q: "How long does the Hathi Gaon experience take?", a: "Approximately 1 to 1.5 hours (90 minutes total) covering Introduction, Language Learning, Bathing, Feeding, Village Ride, Walking, and Painting." },
     ],
   },
 ];
