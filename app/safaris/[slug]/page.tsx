@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
+import OverviewCard from "@/components/OverviewCard";
 import { SafariCard, SectionHead, Stars } from "@/components/Sections";
 import {
   ArrowIcon, CalendarIcon, CheckIcon, ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon,
@@ -145,6 +146,10 @@ async function SafariDetail({ params }: { params: Promise<{ slug: string }> }) {
               <div><ClockIcon /><span>Duration</span><b>{s.duration}</b></div>
               <div><CalendarIcon /><span>Best time</span><b>{s.bestTime}</b></div>
               <div><PinIcon /><span>Base city</span><b>{s.city}</b></div>
+            </div>
+
+            <div data-reveal>
+              <OverviewCard title={`About ${s.name}`} text={s.overview} />
             </div>
 
             {s.sections.map((sec, i) => (
